@@ -17,8 +17,8 @@ concurrency:
 
 jobs:
   flights:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
+    runs-on: ubuntu-slim             # いちばん小さいマシン。1 回 20 秒ほどの仕事なので足りる（プライベートの置き場では、動いた分だけ月の無料枠を使う）
+    timeout-minutes: 10
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
