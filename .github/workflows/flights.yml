@@ -1,0 +1,51 @@
+# 10 分おきに flights.json を作り、GitHub Pages で配る。便のデータは履歴（コミット）に残さない
+name: flights
+
+on:
+  schedule:
+    - cron: "7-57/10 * * * *"        # 毎時 0 分ごろは混んで遅れやすいので、ずらす
+  workflow_dispatch:                 # 手で動かすとき
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: flights
+  cancel-in-progress: false
+
+jobs:
+  flights:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      # 追っている便の控え。前の回の物を受け取り、次の回へ渡す（使われなくなると 7 日で消える）
+      - uses: actions/cache/restore@v6
+        with:
+          path: state
+          key: state-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: state-
+
+      - run: python3 publish.py
+        env:
+          FLIGHT_SOURCE: ${{ vars.FLIGHT_SOURCE }}            # 空 = 見本の便、live = 本物の便
+          FR24_API_TOKEN: ${{ secrets.FR24_API_TOKEN }}       # live のときだけ使う
+
+      - uses: actions/cache/save@v6
+        if: ${{ !cancelled() }}
+        with:
+          path: state
+          key: state-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - uses: actions/upload-pages-artifact@v5                # 保存期間は 1 日
+        with:
+          path: site
+
+      - id: deploy
+        uses: actions/deploy-pages@v5

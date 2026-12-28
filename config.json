@@ -1,0 +1,31 @@
+{
+  "intervalMinutes": 40,
+  "fullEveryHours": 4,
+  "lastCheckMinutes": 10,
+  "arrivedHoldMinutes": 10,
+  "searchRetryMinutes": 20,
+  "searchLimit": 3,
+  "dailyCreditCap": 950,
+  "altitudeRange": "25000-45000",
+  "credit": "Flight data: Flightradar24",
+  "output": "out/flights.json",
+  "state": "state/state.json",
+  "families": {
+    "787": ["B788", "B789", "B78X"],
+    "777": ["B772", "B77L", "B77W"],
+    "A350": ["A359", "A35K"],
+    "A330": ["A332", "A333", "A339"],
+    "A380": ["A388"]
+  },
+  "routes": [
+    { "id": "atlantic", "pairs": ["US-GB", "US-FR", "US-DE", "US-NL", "US-ES", "US-IT", "US-IE",
+                                  "CA-GB", "CA-FR", "CA-DE", "CA-NL", "CA-ES", "CA-IT", "CA-IE"],
+      "areas": ["75,15,-170,-45", "75,25,-30,30"] },
+    { "id": "pacific",  "pairs": ["US-JP", "US-KR", "US-CN", "US-TW", "US-HK", "US-AU", "US-NZ",
+                                  "CA-JP", "CA-KR", "CA-CN", "CA-TW", "CA-HK", "CA-AU", "CA-NZ"],
+      "areas": ["75,5,-165,-55", "65,-50,95,179"] },
+    { "id": "eurasia",  "pairs": ["GB-JP", "FR-JP", "DE-JP", "FI-JP", "NL-JP", "GB-SG", "FR-SG", "DE-SG",
+                                  "FR-KR", "DE-KR", "GB-CN", "DE-CN", "GB-IN", "DE-IN", "DE-TH"],
+      "areas": ["80,25,-15,50", "70,-10,65,179"] }
+  ]
+}

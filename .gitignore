@@ -1,0 +1,9 @@
+# GitHub に載せるのは、下に書いた物だけ。便のデータ（site・state・out）と、鍵の場所（local.json）は載せない
+/*
+!/.gitignore
+!/.github
+!/publish.py
+!/relay.py
+!/sky.py
+!/config.json
+!/airports.tsv
