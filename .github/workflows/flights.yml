@@ -3,7 +3,7 @@ name: flights
 
 on:
   schedule:
-    - cron: "7,17,27,37,47,57 * * * *"        # 毎時 0 分ごろは混んで遅れやすいので、ずらす
+    - cron: "*/10 * * * *"           # いちばん単純な書き方にしておく（分を並べた書き方では、1 度も始まらなかった）
   workflow_dispatch:                 # 手で動かすとき
 
 permissions:
