@@ -1,10 +1,8 @@
-# 10 分おきに flights.json を作り、GitHub Pages で配る。便のデータは履歴（コミット）に残さない
+# flights.json を作り、GitHub Pages で配る。便のデータは履歴（コミット）に残さない
 name: flights
 
 on:
-  schedule:
-    - cron: "*/10 * * * *"           # いちばん単純な書き方にしておく（分を並べた書き方では、1 度も始まらなかった）
-  workflow_dispatch:                 # 手で動かすとき
+  workflow_dispatch:                 # 10 分おきに clock.yml が呼ぶ。手でも動かせる
 
 permissions:
   contents: read
@@ -17,7 +15,7 @@ concurrency:
 
 jobs:
   flights:
-    runs-on: ubuntu-slim             # いちばん小さいマシン。1 回 20 秒ほどの仕事なので足りる（プライベートの置き場では、動いた分だけ月の無料枠を使う）
+    runs-on: ubuntu-slim             # いちばん小さいマシン。1 回 20 秒ほどの仕事なので足りる
     timeout-minutes: 10
     environment:
       name: github-pages

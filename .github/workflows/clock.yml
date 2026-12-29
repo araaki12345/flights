@@ -1,0 +1,43 @@
+# flights を 10 分おきに動かす時計。くわしくは clock.py
+name: clock
+
+on:
+  workflow_dispatch:                 # 時計が、次の自分を呼ぶ。はじめの 1 回だけ、手で動かす
+    inputs:
+      called_at:
+        description: "呼んだ時刻（手で動かすときは空のまま）"
+  schedule:
+    - cron: "23 * * * *"             # 途切れたときのつなぎ直し。GitHub の予約はまれにしか動かないので、これだけには頼らない
+
+permissions:
+  contents: read
+  actions: write                     # ほかの回を呼ぶため
+
+concurrency:
+  group: clock-${{ github.event_name }}      # 時計が 2 つに増えないように、待つのは 1 つだけ
+  cancel-in-progress: false
+
+jobs:
+  next:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-slim
+    timeout-minutes: 10
+    environment:
+      name: clock                    # Wait timer を 10 分にした環境
+      deployment: false
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 clock.py next
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CALLED_AT: ${{ inputs.called_at }}
+
+  restart:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-slim
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 clock.py restart
+        env:
+          GH_TOKEN: ${{ github.token }}

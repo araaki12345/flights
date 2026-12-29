@@ -3,6 +3,7 @@
 !/.gitignore
 !/.github
 !/publish.py
+!/clock.py
 !/relay.py
 !/sky.py
 !/config.json
